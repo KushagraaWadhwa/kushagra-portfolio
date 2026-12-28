@@ -1,0 +1,13 @@
+.vercel/
+.env*
+node_modules/
+.DS_Store
+Thumbs.db
+private-originals/
+*.log
+*.tar
+*.zip
+dist/assets/*.pdf
+!dist/assets/*-public.pdf
+dist/assets/iitm-programming.png
+dist/assets/iitm-data-science.png

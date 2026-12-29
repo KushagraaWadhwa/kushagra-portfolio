@@ -101,7 +101,73 @@
       }
     }
   }
-  const art = {sales:graph,vitals,flowise:layers};
+  // Route each signal through one neuron per layer. Pick a fresh route on arrival.
+  const columns = [3,5,7,6,4,2].map(count =>
+    Array.from({length:count},()=>({x:0,y:0,light:0})));
+  const randomPath = () => columns.map(layer=>layer[Math.floor(Math.random()*layer.length)]);
+  const signals = Array.from({length:5},(_,i)=>({
+    path:randomPath(), start:-i*.49, step:.45+Math.random()*.12
+  }));
+
+  function network(ctx,w,h) {
+    const radius=Math.min(4.8,Math.max(3,w*.009));
+    const lastLayer=columns.length-1;
+    const pitch=(h-32)/6;
+    columns.forEach((layer,i)=>layer.forEach((n,j)=>{
+      n.x=16+(w-32)*i/lastLayer;
+      n.y=h/2+(j-(layer.length-1)/2)*pitch;
+      n.light=0;
+    }));
+    ctx.save();
+    ctx.lineWidth=.85;
+    ctx.strokeStyle=copper;
+    for(let i=0;i<lastLayer;i++){
+      for(const a of columns[i])for(const b of columns[i+1]){
+        ctx.globalAlpha=.22-.16*Math.abs(b.y-a.y)/h;
+        ctx.beginPath();
+        ctx.moveTo(a.x,a.y);
+        ctx.lineTo(b.x,b.y);
+        ctx.stroke();
+      }
+    }
+    for(const signal of signals){
+      const progress=(time-signal.start)/signal.step;
+      if(progress>lastLayer+.65){
+        signal.path=randomPath();
+        signal.start=time+Math.random()*.36;
+        signal.step=.42+Math.random()*.18;
+        continue;
+      }
+      if(progress<0)continue;
+      signal.path.forEach((n,i)=>{
+        n.light=Math.max(n.light,exp(-((progress-i)**2)*9));
+      });
+      // Draw a short fading trail that follows the bends in the path.
+      for(let k=12;k>=0;k--){
+        const at=progress-k*.026;
+        if(at<0 || at>=lastLayer)continue;
+        const layer=Math.floor(at), f=at-layer;
+        const a=signal.path[layer], b=signal.path[layer+1];
+        const x=a.x+(b.x-a.x)*f, y=a.y+(b.y-a.y)*f;
+        if(k===0)dot(ctx,x,y,radius*1.55,.14,copper);
+        dot(ctx,x,y,radius*(k===0?.56:.32),.95*(1-k/13),k===0?ivory:copper);
+      }
+    }
+    for(const layer of columns)for(const n of layer){
+      const {x,y,light}=n;
+      if(light>.02){
+        const glow=ctx.createRadialGradient(x,y,0,x,y,radius*4);
+        glow.addColorStop(0,'#ff874e');
+        glow.addColorStop(1,'#ff763300');
+        dot(ctx,x,y,radius*4,light*.88,glow);
+      }
+      dot(ctx,x,y,radius+1,.64+.36*light,copper);
+      dot(ctx,x,y,radius,1,'#140e0b');
+      dot(ctx,x,y,radius*(.46+.5*light),.68+.32*light,light>.5?ivory:copper);
+    }
+    ctx.restore();
+  }
+  const art = {sales:graph,vitals,flowise:layers,network};
   function draw(canvas) {
     const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devicePixelRatio,2);
     if(!w || !h) return;

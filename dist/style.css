@@ -100,9 +100,9 @@ h2{font-size:clamp(3.6rem,5.55vw,7rem)}
 h3{font-size:clamp(3rem,4.4vw,6rem)}
 .block p,dialog p,#focus{color:var(--muted);line-height:1.65;max-width:49ch;margin:1.4rem 0;font-size:clamp(1rem,1.15vw,1.25rem)}
 canvas{display:block;width:100%;height:100%}
-.heading{margin-bottom:5vw;gap:2rem;align-items:end}
+.heading{margin-bottom:5vw;gap:2rem;align-items:center}
 .heading h2{font-size:clamp(4rem,8vw,10rem)}
-.heading p{margin:0 0 4px;max-width:36ch}
+.heading p{margin:0;max-width:min(44vw,49ch);text-wrap:pretty}
 .copy p+p{margin-top:-.5rem}
 article{padding-block:4vw;border-top:1px solid var(--line)}
 article:nth-of-type(even){grid-template-columns:1fr 1.35fr}
@@ -168,6 +168,7 @@ html.paused{scroll-behavior:auto}
   .art{aspect-ratio:1.25}
 
   .heading{align-items:start;flex-direction:column}
+  .heading p{max-width:60ch}
 }
 @media(max-width:790px){
   header{inset:12px 4vw auto;min-height:60px;padding:0 18px;border-radius:19px;flex-wrap:wrap}
@@ -256,12 +257,15 @@ html.paused{scroll-behavior:auto}
 }
 /* The two zero-width marks let the canvas read the actual typographic baselines. */
 #about{padding-block:clamp(68px,8svh,120px) clamp(72px,8vw,144px)}
-.about-grid,.kit-grid{display:grid;grid-template-columns:1.24fr 1fr;gap:5vw;align-items:start}
-#about-title{font-size:min(7.1vw,123px);line-height:1.02;letter-spacing:-.035em}
-#about-title>*{display:block;width:max-content;white-space:nowrap}
+.about-grid,.kit-grid{display:grid;gap:5vw;align-items:start}
+.about-grid{grid-template-columns:minmax(0,.96fr) minmax(0,1fr);grid-template-rows:auto 1fr;row-gap:clamp(22px,2vw,36px)}
+#about-title{font-size:min(9.3vw,161px);line-height:1;letter-spacing:-.035em;white-space:nowrap}
+#about-title>*{display:inline-block}
 #about-title i{display:inline-block;width:0;height:0}
+#network{width:96%;height:clamp(178px,16vw,260px);align-self:center;pointer-events:none}
+.bio{grid-area:1/2/3/3;align-self:center}
 .bio p:first-child{margin-top:0;color:var(--ink)}
-.bio p{margin:0 0 1.2em;text-wrap:pretty}
+.bio p{margin:0 0 1.1em;text-wrap:pretty;max-width:53ch;font-size:clamp(1rem,1.27vw,1.31rem)}
 .kit-grid{grid-template-columns:2fr 3fr;align-items:center}
 .kit-grid h2,#credentials h2{font-size:min(7.4vw,136px);margin-bottom:clamp(32px,4vw,70px)}
 .tabs{display:grid;justify-content:stretch;border-bottom:1px solid var(--line)}
@@ -326,7 +330,12 @@ html.paused{scroll-behavior:auto}
 #links a[href*="skills.google"]:after{content:'↗';color:var(--orange)}
 @media(max-width:790px){
   .about-grid,.kit-grid{grid-template-columns:1fr;gap:36px}
-  #about-title{font-size:min(13vw,88px)}
+  #about{scroll-margin-top:-78px}
+  #about .label{margin-bottom:20px}
+  .about-grid{grid-template-rows:auto auto auto;gap:18px}
+  #about-title{font-size:min(18vw,108px)}
+  .bio{grid-area:auto}
+  #network{width:100%;max-width:510px;height:clamp(148px,39vw,216px);justify-self:center}
   .bio p{max-width:60ch}
   .kit-grid h2,#credentials h2{font-size:14vw;margin-bottom:30px}
   .tabs{grid-template-columns:1fr 1fr;gap:0 14px}

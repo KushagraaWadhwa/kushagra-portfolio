@@ -108,9 +108,9 @@ scrollState();
 
 const toolkit = [
   {mode:1, names:['PyTorch','Hugging Face','QLoRA','LangChain','LlamaIndex','Google ADK'],
-   example:'I fine-tuned Qwen2.5-VL with QLoRA to read handwritten prescriptions in English and Hindi.'},
+   example:'I fine-tuned a Qwen vision-language model with QLoRA to read handwritten prescriptions in English and Hindi.'},
   {mode:0, names:['Weaviate','Elasticsearch','SQL','PostgreSQL','MongoDB','SQLite'],
-   example:'I tested keyword, vector and hybrid search in Weaviate on datasets ranging from 10,000 to a million objects.'},
+   example:'I tested keyword, vector and hybrid search in Weaviate under different query loads.'},
   {mode:2, names:['Python','FastAPI','Flask','Django','pytest','Locust'],
    example:'I built an asynchronous FastAPI service that processes several bedside monitor feeds at once.'},
   {mode:3, names:['Docker','Nginx','GitHub Actions','Linux','Bash','Docker Compose'],
@@ -164,7 +164,7 @@ const panels = {
     category:'Qwen2.5-VL · QLoRA · FastAPI · React',
     title:'Patient monitoring',
     text:[
-      'I used 4-bit QLoRA to fine-tune Qwen2.5-VL-3B-Instruct on 1,969 prescription images, with another 246 reserved for validation. The model reads handwritten prescriptions in English and Hindi and returns structured JSON with medication names, dosages, frequency and duration.',
+      'I used QLoRA to fine-tune a Qwen vision-language model on handwritten prescriptions and evaluated it on a separate set of images. The model reads handwritten prescriptions in English and Hindi and returns structured JSON with medication names, dosages, frequency and duration.',
       'For the live dashboard, I built an asynchronous FastAPI backend that processes multiple bedside monitor feeds in parallel with FFmpeg. Hospital teams can track heart rate, oxygen saturation and respiratory rate in React and set alert thresholds for each reading.',
       'I deployed the monitoring system with Docker Compose and Nginx and automated releases with GitHub Actions.'
     ],

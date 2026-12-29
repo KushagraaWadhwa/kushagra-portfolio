@@ -14,4 +14,4 @@ Import this repository from GitHub. Use the repository root and the `main` produ
 
 Edit `dist/index.html` and `dist/style.css` for content and layout. The dialogs and toolkit are in `dist/app.js`, the illustrations in `dist/graphics.js`, and the portrait transition in `dist/portrait.js`.
 
-Keep original documents outside the repository. Only public copies belong in `dist/assets/`. Check the certificate previews and PDF downloads for private identifiers before replacing them. Preserve the license files alongside the fonts.
+The IIT Madras certificate previews and downloads show the original credentials. Keep the unredacted résumés outside this repository. Preserve the license files alongside the fonts.

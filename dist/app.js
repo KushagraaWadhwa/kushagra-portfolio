@@ -215,8 +215,8 @@ document.querySelectorAll('dialog').forEach(modal => {
 
 // Use the same full-page render on phones and desktops, independent of PDF plug-ins.
 const diplomas = {
-  programming: ['assets/iitm-programming-public.png', 'assets/iitm-programming-public.pdf'],
-  science: ['assets/iitm-data-science-public.png', 'assets/iitm-data-science-public.pdf']
+  programming: ['assets/iitm-programming.png', 'assets/iitm-programming.pdf'],
+  science: ['assets/iitm-data-science.png', 'assets/iitm-data-science.pdf']
 };
 const diploma = $('#diploma');
 const preview = $('.document-view');
@@ -265,7 +265,7 @@ document.querySelectorAll('[data-diploma]').forEach(card => {
     loadPreview(image);
     const download = diploma.querySelector('a');
     download.href = pdf;
-    download.download = 'Kushagra Wadhwa - '+name+' - Public copy.pdf';
+    download.download = 'Kushagra Wadhwa - '+name+'.pdf';
     diploma.showModal();
     diploma.scrollTop = 0;
     setZoom(false);

@@ -9,5 +9,5 @@ private-originals/
 *.zip
 dist/assets/*.pdf
 !dist/assets/*-public.pdf
-dist/assets/iitm-programming.png
-dist/assets/iitm-data-science.png
+!dist/assets/iitm-programming.pdf
+!dist/assets/iitm-data-science.pdf

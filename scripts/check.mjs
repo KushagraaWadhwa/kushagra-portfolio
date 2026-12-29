@@ -26,10 +26,10 @@ for (const ref of refs) {
 }
 const documents = new Set([
   'assets/Kushagra-Wadhwa-Software-public.pdf', 'assets/Kushagra-Wadhwa-AI-public.pdf',
-  'assets/iitm-programming-public.pdf','assets/iitm-data-science-public.pdf',
-  'assets/iitm-programming-public.png','assets/iitm-data-science-public.png'
+  'assets/iitm-programming.pdf','assets/iitm-data-science.pdf',
+  'assets/iitm-programming.png','assets/iitm-data-science.png'
 ]);
-for(const file of documents) assert(files.has(file) && refs.includes(file), 'Missing public copy '+file);
+for(const file of documents) assert(files.has(file) && refs.includes(file), 'Missing document '+file);
 for(const file of files) {
   const info=lstatSync(join(dist,file));
   if(info.isDirectory()) continue;

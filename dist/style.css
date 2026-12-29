@@ -261,7 +261,7 @@ html.paused{scroll-behavior:auto}
 #about-title>*{display:block;width:max-content;white-space:nowrap}
 #about-title i{display:inline-block;width:0;height:0}
 .bio p:first-child{margin-top:0;color:var(--ink)}
-.bio p{margin:0 0 1em}
+.bio p{margin:0 0 1.2em;text-wrap:pretty}
 .kit-grid{grid-template-columns:2fr 3fr;align-items:center}
 .kit-grid h2,#credentials h2{font-size:min(7.4vw,136px);margin-bottom:clamp(32px,4vw,70px)}
 .tabs{display:grid;justify-content:stretch;border-bottom:1px solid var(--line)}
@@ -277,12 +277,33 @@ html.paused{scroll-behavior:auto}
 #tools li{position:absolute;top:50%;translate:0 -50%;display:flex;align-items:center;gap:9px;background:#0e0d0cf2;border:1px solid #44372e;border-radius:30px;padding:10px 16px;font-size:clamp(.84rem,1vw,1.15rem);animation:arrive .52s both}
 #tools li:before{content:'';width:6px;height:6px;background:var(--orange);box-shadow:0 0 9px #ff905c66;border-radius:50%}
 #tools li:nth-child(odd){left:1%}
-#tools li:nth-child(even){right:1%;animation-delay:.07s}
+#tools li:nth-child(even){right:1%;--arrival:.07s}
 #tools li:nth-child(-n+2){top:14%}
-#tools li:nth-child(n+5){top:86%;animation-delay:.14s}
+#tools li:nth-child(n+5){top:86%;--arrival:.14s}
 #tools li:is(:first-child,:nth-child(5)){left:12%}
 #tools li:is(:nth-child(2),:last-child){right:12%}
 @keyframes arrive{from{opacity:0;transform:translateY(12px)}}
+#tools li{transition:border-color .25s,background-color .25s,box-shadow .25s}
+@media(prefers-reduced-motion:no-preference){
+  #tools li{
+    --sway:clamp(2px,.65vw,10px);
+    animation:arrive .52s var(--arrival,0s) both,drift var(--cycle,6s) ease-in-out var(--phase,-1s) infinite;
+  }
+  #tools li:nth-child(2){--phase:-3.4s;--cycle:7s}
+  #tools li:nth-child(3){--phase:-4.2s;--cycle:5.6s}
+  #tools li:nth-child(4){--phase:-.3s;--cycle:6.7s}
+  #tools li:nth-child(5){--phase:-2s;--cycle:7.6s}
+  #tools li:nth-child(6){--phase:-5s;--cycle:6.2s}
+  @keyframes drift{
+    0%,100%{translate:0 calc(-50% - 9px)}
+    25%{translate:var(--sway) -50%}
+    50%{translate:0 calc(-50% + 9px)}
+    75%{translate:calc(-1 * var(--sway)) -50%}
+  }
+}
+@media(hover:hover){
+  #tools li:hover{animation-play-state:running,paused;border-color:var(--orange);background-color:#241710;box-shadow:0 0 24px #ff925c28}
+}
 #focus{margin:18px auto 0;min-height:5em}
 .certificates{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.4vw,24px)}
 .certificates>*{display:flex;flex-direction:column;text-align:left;border-radius:16px;border:1px solid #332e2b;background:linear-gradient(140deg,#151311,#0a0909);padding:clamp(20px,2.2vw,40px)}
